@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>One Rule</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+    --bg:#0f1117;
+    --panel:#191c25;
+    --button:#1b1e27;
+    --text:#fff;
+    --muted:#888d9b;
+    --accent:#00e676;
+}
+
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+
+button{
+    border:0;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.screen{
+    width:min(90%,400px);
+    min-height:100vh;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+}
+
+h1{
+    font-size:52px;
+    letter-spacing:6px;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.menu-btn{
+    width:100%;
+    height:55px;
+    margin:7px 0;
+    border-radius:12px;
+    background:#fff;
+    color:#111;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.menu-btn:active,
+.control:active,
+.top-btn:active,
+.level-btn:active,
+.extra-btn:active,
+.shop-btn:active,
+.theme-btn:active{
+    transform:scale(.95);
+}
+
+.stats{
+    display:flex;
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.stat{
+    flex:1;
+    padding:13px 5px;
+    background:var(--panel);
+    border-radius:12px;
+}
+
+.stat strong{
+    display:block;
+    font-size:19px;
+}
+
+.stat small{
+    color:var(--muted);
+    font-size:9px;
+}
+
+.progress{
+    width:100%;
+    margin-bottom:18px;
+}
+
+.progress-title{
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:7px;
+}
+
+.progress-bar{
+    height:7px;
+    background:var(--button);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    background:var(--accent);
+}
+
+.daily{
+    width:100%;
+    padding:18px;
+    margin-bottom:12px;
+    border-radius:14px;
+    background:var(--panel);
+    text-align:left;
+}
+
+.daily strong{
+    display:block;
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.daily span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.coin-display{
+    display:inline-block;
+    margin-bottom:15px;
+    padding:8px 14px;
+    border-radius:20px;
+    background:var(--panel);
+    font-size:14px;
+}
+
+.level-screen,
+.shop-screen{
+    width:min(92%,430px);
+    min-height:100vh;
+    margin:auto;
+    padding:25px 0;
+}
+
+.level-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:30px;
+}
+
+.level-header h2{
+    font-size:21px;
+}
+
+.top-btn{
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:var(--button);
+    color:#fff;
+    font-size:22px;
+}
+
+.level-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.level-btn{
+    height:80px;
+    border-radius:15px;
+    background:var(--button);
+    color:#fff;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.level-btn.unlocked{
+    background:#fff;
+    color:#111;
+}
+
+.level-btn.locked{
+    opacity:.3;
+}
+
+.shop-item{
+    padding:18px;
+    margin-bottom:12px;
+    background:var(--panel);
+    border-radius:15px;
+    text-align:left;
+}
+
+.shop-item h3{
+    margin-bottom:6px;
+}
+
+.shop-item p{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:14px;
+}
+
+.shop-btn{
+    width:100%;
+    height:45px;
+    border-radius:10px;
+    background:#fff;
+    color:#111;
+    font-weight:bold;
+}
+
+.theme-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.theme-btn{
+    min-height:105px;
+    padding:15px;
+    border-radius:15px;
+    background:var(--button);
+    color:#fff;
+    text-align:left;
+    font-weight:bold;
+}
+
+.theme-preview{
+    height:42px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.theme-btn.selected{
+    outline:2px solid var(--accent);
+}
+
+.theme-btn.locked{
+    opacity:.45;
+}
+
+.game{
+    width:min(100%,430px);
+    min-height:100vh;
+    margin:auto;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.top{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.level-info{
+    text-align:center;
+}
+
+.level-info strong{
+    display:block;
+    font-size:17px;
+}
+
+.level-info small{
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.moves{
+    height:22px;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+canvas{
+    width:min(90vw,360px);
+    height:min(90vw,360px);
+    background:var(--panel);
+    border-radius:16px;
+}
+
+.controls{
+    margin-top:18px;
+    text-align:center;
+}
+
+.control{
+    width:64px;
+    height:52px;
+    margin:4px;
+    border-radius:13px;
+    background:var(--button);
+    color:#fff;
+    font-size:20px;
+}
+
+.extra-controls{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+}
+
+.extra-btn{
+    width:108px;
+    height:42px;
+    border-radius:11px;
+    background:var(--button);
+    color:#fff;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,17,23,.95);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+
+.win-box{
+    width:min(88%,350px);
+    padding:35px 25px;
+    border-radius:20px;
+    background:var(--panel);
+    text-align:center;
+}
+
+.win-box h2{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.win-box p{
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.win-box button{
+    width:100%;
+    height:52px;
+    border-radius:12px;
+    background:#fff;
+    color:#111;
+    font-weight:bold;
+    font-size:16px;
+    margin-top:8px;
+}
+
+.hint-box{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%);
+    width:min(88%,350px);
+    padding:16px;
+    border-radius:14px;
+    background:#20242e;
+    text-align:center;
+    z-index:20;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const levels=[
+
+{
+rule:"FIND THE PATH",
+player:{x:0,y:2},
+goal:{x:4,y:2},
+hint:"Move around the blocks and reach the green circle.",
+obstacles:[
+{x:1,y:1},{x:2,y:1},{x:3,y:1},
+{x:1,y:3},{x:2,y:3},{x:3,y:3}
+]
+},
+
+{
+rule:"ONLY RIGHT",
+player:{x:0,y:2},
+goal:{x:4,y:2},
+onlyRight:true,
+hint:"The rule is literal. You may only move right.",
+obstacles:[
+{x:1,y:1},{x:2,y:1},{x:3,y:1},
+{x:1,y:3},{x:2,y:3},{x:3,y:3}
+]
+},
+
+{
+rule:"ONLY VERTICAL",
+player:{x:2,y:4},
+goal:{x:2,y:0},
+onlyVertical:true,
+hint:"Forget left and right. Think vertically.",
+obstacles:[
+{x:0,y:1},{x:1,y:1},{x:3,y:1},{x:4,y:1},
+{x:0,y:3},{x:1,y:3},{x:3,y:3},{x:4,y:3}
+]
+},
+
+{
+rule:"NO LEFT",
+player:{x:0,y:0},
+goal:{x:4,y:4},
+noLeft:true,
+hint:"Left is forbidden.",
+obstacles:[
+{x:1,y:0},{x:2,y:0},
+{x:2,y:1},{x:3,y:1},
+{x:0,y:2},{x:1,y:2},
+{x:3,y:3}
+]
+},
+
+{
+rule:"THINK AHEAD",
+player:{x:0,y:4},
+goal:{x:4,y:0},
+hint:"The shortest-looking route is not always correct.",
+obstacles:[
+{x:1,y:4},{x:2,y:4},
+{x:2,y:3},
+{x:0,y:2},{x:1,y:2},{x:2,y:2},{x:3,y:2},
+{x:3,y:1}
+]
+},
+
+{
+rule:"LIMITED MOVES",
+player:{x:0,y:0},
+goal:{x:4,y:4},
+maxMoves:10,
+hint:"You only have 10 moves.",
+obstacles:[
+{x:1,y:0},{x:2,y:0},
+{x:2,y:1},
+{x:0,y:2},{x:1,y:2},
+{x:3,y:2},
+{x:3,y:3}
+]
+},
+
+{
+rule:"NO DOWN",
+player:{x:0,y:4},
+goal:{x:4,y:0},
+noDown:true,
+hint:"Never move downward.",
+obstacles:[
+{x:1,y:4},{x:2,y:4},
+{x:2,y:3},{x:3,y:3},
+{x:0,y:2},{x:1,y:2},
+{x:3,y:1}
+]
+},
+
+{
+rule:"ONE DIRECTION",
+player:{x:0,y:4},
+goal:{x:4,y:0},
+onlyUpRight:true,
+hint:"You can only move UP or RIGHT.",
+obstacles:[
+{x:1,y:4},{x:2,y:4},
+{x:2,y:3},
+{x:1,y:2},{x:2,y:2},{x:3,y:2},
+{x:3,y:1}
+]
+},
+
+{
+rule:"AVOID THE EDGE",
+player:{x:1,y:1},
+goal:{x:3,y:3},
+avoidEdge:true,
+hint:"Stay inside the outer border.",
+obstacles:[
+{x:2,y:1},
+{x:2,y:2},
+{x:1,y:3}
+]
+},
+
+{
+rule:"NO REVERSE",
+player:{x:0,y:2},
+goal:{x:4,y:2},
+noReverse:true,
+hint:"You cannot immediately reverse direction.",
+obstacles:[
+{x:1,y:1},{x:2,y:1},
+{x:1,y:3},{x:3,y:3}
+]
+},
+
+{
+rule:"COUNT EVERY STEP",
+player:{x:0,y:0},
+goal:{x:4,y:4},
+maxMoves:12,
+hint:"Reach the goal before 12 moves.",
+obstacles:[
+{x:1,y:0},{x:1,y:1},
+{x:3,y:1},
+{x:0,y:2},{x:1,y:2},
+{x:3,y:3}
+]
+}
+
+];
+
+const themes={
+
+default:{
+name:"MIDNIGHT",
+price:0,
+bg:"#0f1117",
+panel:"#191c25",
+button:"#1b1e27",
+text:"#ffffff",
+muted:"#888d9b",
+accent:"#00e676",
+player:"#ffffff",
+goal:"#00e676"
+},
+
+ocean:{
+name:"OCEAN",
+price:100,
+bg:"#07151f",
+panel:"#0d2634",
+button:"#123447",
+text:"#e9fbff",
+muted:"#79a9b8",
+accent:"#29d9ff",
+player:"#e9fbff",
+goal:"#29d9ff"
+},
+
+purple:{
+name:"NEON",
+price:150,
+bg:"#120b1c",
+panel:"#24152f",
+button:"#321d40",
+text:"#ffffff",
+muted:"#a78bb5",
+accent:"#d946ef",
+player:"#ffffff",
+goal:"#d946ef"
+},
+
+gold:{
+name:"GOLD",
+price:250,
+bg:"#171208",
+panel:"#29200d",
+button:"#3b2d10",
+text:"#fff8df",
+muted:"#b8a56c",
+accent:"#ffd43b",
+player:"#fff8df",
+goal:"#ffd43b"
+}
+
+};
+
+let unlocked=
+Number(localStorage.getItem("oneRuleUnlocked"))||1;
+
+let completed=
+JSON.parse(localStorage.getItem("oneRuleCompleted")||"[]");
+
+let bestMoves=
+JSON.parse(localStorage.getItem("oneRuleBestMoves")||"{}");
+
+let gamesPlayed=
+Number(localStorage.getItem("oneRuleGamesPlayed"))||0;
+
+let dailyDate=
+localStorage.getItem("oneRuleDailyDate")||"";
+
+let dailyCompleted=
+localStorage.getItem("oneRuleDailyCompleted")==="true";
+
+let streak=
+Number(localStorage.getItem("oneRuleStreak"))||0;
+
+let coins=
+Number(localStorage.getItem("oneRuleCoins"))||0;
+
+let hints=
+Number(localStorage.getItem("oneRuleHints"))||3;
+
+let ownedThemes=
+JSON.parse(localStorage.getItem("oneRuleThemes")||'["default"]');
+
+let currentTheme=
+localStorage.getItem("oneRuleTheme")||"default";
+
+let currentLevel=0;
+let currentMoves=0;
+let sound=true;
+let lastDirection=null;
+
+function applyTheme(){
+
+    const t=themes[currentTheme];
+
+    document.documentElement.style.setProperty("--bg",t.bg);
+    document.documentElement.style.setProperty("--panel",t.panel);
+    document.documentElement.style.setProperty("--button",t.button);
+    document.documentElement.style.setProperty("--text",t.text);
+    document.documentElement.style.setProperty("--muted",t.muted);
+    document.documentElement.style.setProperty("--accent",t.accent);
+
+}
+
+function save(){
+
+    localStorage.setItem("oneRuleUnlocked",unlocked);
+    localStorage.setItem("oneRuleCompleted",JSON.stringify(completed));
+    localStorage.setItem("oneRuleBestMoves",JSON.stringify(bestMoves));
+    localStorage.setItem("oneRuleGamesPlayed",gamesPlayed);
+    localStorage.setItem("oneRuleDailyDate",dailyDate);
+    localStorage.setItem("oneRuleDailyCompleted",dailyCompleted);
+    localStorage.setItem("oneRuleStreak",streak);
+    localStorage.setItem("oneRuleCoins",coins);
+    localStorage.setItem("oneRuleHints",hints);
+    localStorage.setItem("oneRuleThemes",JSON.stringify(ownedThemes));
+    localStorage.setItem("oneRuleTheme",currentTheme);
+
+}
+
+function today(){
+
+    const d=new Date();
+
+    return d.getFullYear()+"-"+
+    String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+
+}
+
+function dailyLevel(){
+
+    const d=today();
+
+    let n=0;
+
+    for(let i=0;i<d.length;i++){
+        n+=d.charCodeAt(i)*(i+1);
+    }
+
+    return n%levels.length;
+
+}
+
+function checkDaily(){
+
+    const d=today();
+
+    if(dailyDate!==d){
+
+        dailyDate=d;
+        dailyCompleted=false;
+
+        save();
+
+    }
+
+}
+
+function beep(f,d){
+
+    if(!sound)return;
+
+    try{
+
+        const a=new AudioContext();
+        const o=a.createOscillator();
+        const g=a.createGain();
+
+        o.frequency.value=f;
+        g.gain.value=.04;
+
+        o.connect(g);
+        g.connect(a.destination);
+
+        o.start();
+
+        setTimeout(()=>{
+            o.stop();
+            a.close();
+        },d);
+
+    }catch(e){}
+
+}
+
+function vibrate(){
+
+    if(navigator.vibrate){
+        navigator.vibrate(25);
+    }
+
+}
+
+function menu(){
+
+    applyTheme();
+    checkDaily();
+
+    const percentage=
+    Math.round(completed.length/levels.length*100);
+
+    const daily=levels[dailyLevel()];
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="screen">
+
+        <h1>ONE RULE</h1>
+
+        <p class="subtitle">
+            Every level has a rule.
+        </p>
+
+        <div class="coin-display">
+            🪙 ${coins} COINS
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong>${completed.length}</strong>
+                <small>COMPLETED</small>
+            </div>
+
+            <div class="stat">
+                <strong>${percentage}%</strong>
+                <small>PROGRESS</small>
+            </div>
+
+            <div class="stat">
+                <strong>${streak}</strong>
+                <small>STREAK</small>
+            </div>
+
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-title">
+                <span>GAME PROGRESS</span>
+                <span>${completed.length}/${levels.length}</span>
+            </div>
+
+            <div class="progress-bar">
+                <div
+                    class="progress-fill"
+                    style="width:${percentage}%">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="daily">
+
+            <strong>
+                ${dailyCompleted?"✓ ":""}DAILY CHALLENGE
+            </strong>
+
+            <span>
+                ${daily.rule} •
+                ${dailyCompleted?"COMPLETED":"TODAY"}
+            </span>
+
+        </div>
+
+        <button class="menu-btn" id="daily">
+            DAILY CHALLENGE
+        </button>
+
+        <button class="menu-btn" id="play">
+            PLAY
+        </button>
+
+        <button class="menu-btn" id="levels">
+            LEVELS
+        </button>
+
+        <button class="menu-btn" id="shop">
+            SHOP
+        </button>
+
+        <button class="menu-btn" id="themes">
+            THEMES
+        </button>
+
+        <button class="menu-btn" id="settings">
+            SETTINGS
+        </button>
+
+    </div>
+
+    `;
+
+    document.getElementById("daily").onclick=()=>{
+        startGame(dailyLevel(),true);
+    };
+
+    document.getElementById("play").onclick=()=>{
+        startGame(0,false);
+    };
+
+    document.getElementById("levels").onclick=levelSelect;
+
+    document.getElementById("shop").onclick=shop;
+
+    document.getElementById("themes").onclick=themeShop;
+
+    document.getElementById("settings").onclick=settings;
+
+}
+
+function themeShop(){
+
+    let html="";
+
+    Object.keys(themes).forEach(key=>{
+
+        const t=themes[key];
+
+        const owned=ownedThemes.includes(key);
+        const selected=currentTheme===key;
+
+        let action="";
+
+        if(selected){
+
+            action="✓ SELECTED";
+
+        }else if(owned){
+
+            action="USE THEME";
+
+        }else{
+
+            action=`🪙 ${t.price} COINS`;
+
+        }
+
+        html+=`
+
+        <button
+            class="theme-btn ${selected?"selected":""} ${!owned?"locked":""}"
+            data-theme="${key}">
+
+            <div
+                class="theme-preview"
+                style="
+                background:${t.bg};
+                border:2px solid ${t.accent};
+                ">
+            </div>
+
+            ${t.name}
+
+            <div style="
+                color:${t.accent};
+                margin-top:7px;
+                font-size:12px;
+            ">
+                ${action}
+            </div>
+
+        </button>
+
+        `;
+
+    });
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="shop-screen">
+
+        <div class="level-header">
+
+            <button class="top-btn" id="back">
+                ←
+            </button>
+
+            <h2>THEMES</h2>
+
+            <div class="coin-display">
+                🪙 ${coins}
+            </div>
+
+        </div>
+
+        <div class="theme-grid">
+            ${html}
+        </div>
+
+    </div>
+
+    `;
+
+    document.getElementById("back").onclick=menu;
+
+    document.querySelectorAll(".theme-btn").forEach(btn=>{
+
+        btn.onclick=()=>{
+
+            const key=btn.dataset.theme;
+            const t=themes[key];
+
+            if(ownedThemes.includes(key)){
+
+                currentTheme=key;
+
+                save();
+                applyTheme();
+                themeShop();
+
+                return;
+
+            }
+
+            if(coins<t.price){
+
+                alert("Not enough coins.");
+
+                return;
+
+            }
+
+            coins-=t.price;
+
+            ownedThemes.push(key);
+            currentTheme=key;
+
+            save();
+            applyTheme();
+            themeShop();
+
+        };
+
+    });
+
+}
+
+function shop(){
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="shop-screen">
+
+        <div class="level-header">
+
+            <button class="top-btn" id="back">
+                ←
+            </button>
+
+            <h2>SHOP</h2>
+
+            <div class="coin-display">
+                🪙 ${coins}
+            </div>
+
+        </div>
+
+        <div class="shop-item">
+
+            <h3>💡 3 HINTS</h3>
+
+            <p>
+                Get three extra hints.
+            </p>
+
+            <button class="shop-btn" id="buyHints">
+                BUY — 30 COINS
+            </button>
+
+        </div>
+
+        <div class="shop-item">
+
+            <h3>💡 10 HINTS</h3>
+
+            <p>
+                Stock up for difficult levels.
+            </p>
+
+            <button class="shop-btn" id="buyBigHints">
+                BUY — 80 COINS
+            </button>
+
+        </div>
+
+        <div class="shop-item">
+
+            <h3>🎨 THEMES</h3>
+
+            <p>
+                Unlock special visual themes.
+            </p>
+
+            <button class="shop-btn" id="themes">
+                OPEN THEMES
+            </button>
+
+        </div>
+
+    </div>
+
+    `;
+
+    document.getElementById("back").onclick=menu;
+
+    document.getElementById("themes").onclick=themeShop;
+
+    document.getElementById("buyHints").onclick=()=>{
+
+        if(coins<30){
+
+            alert("Not enough coins.");
+            return;
+
+        }
+
+        coins-=30;
+        hints+=3;
+
+        save();
+        shop();
+
+    };
+
+    document.getElementById("buyBigHints").onclick=()=>{
+
+        if(coins<80){
+
+            alert("Not enough coins.");
+            return;
+
+        }
+
+        coins-=80;
+        hints+=10;
+
+        save();
+        shop();
+
+    };
+
+}
+
+function levelSelect(){
+
+    let buttons="";
+
+    levels.forEach((level,i)=>{
+
+        const open=i+1<=unlocked;
+        const done=completed.includes(i);
+
+        buttons+=`
+
+        <button
+            class="level-btn ${open?"unlocked":"locked"}"
+            ${open?"":"disabled"}
+            data-level="${i}">
+            ${open?(done?"✓ ":"")+`${i+1}`:"🔒"}
+        </button>
+
+        `;
+
+    });
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="level-screen">
+
+        <div class="level-header">
+
+            <button class="top-btn" id="back">
+                ←
+            </button>
+
+            <h2>LEVELS</h2>
+
+            <div style="width:46px"></div>
+
+        </div>
+
+        <div class="level-grid">
+            ${buttons}
+        </div>
+
+    </div>
+
+    `;
+
+    document.getElementById("back").onclick=menu;
+
+    document.querySelectorAll(".unlocked").forEach(b=>{
+
+        b.onclick=()=>{
+            startGame(Number(b.dataset.level),false);
+        };
+
+    });
+
+}
+
+function settings(){
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="screen">
+
+        <h1 style="font-size:32px">
+            SETTINGS
+        </h1>
+
+        <button class="menu-btn" id="sound">
+            SOUND: ${sound?"ON":"OFF"}
+        </button>
+
+        <button class="menu-btn" id="reset">
+            RESET PROGRESS
+        </button>
+
+        <button class="menu-btn" id="back">
+            BACK
+        </button>
+
+    </div>
+
+    `;
+
+    document.getElementById("sound").onclick=()=>{
+        sound=!sound;
+        settings();
+    };
+
+    document.getElementById("reset").onclick=()=>{
+
+        if(confirm("Reset all progress?")){
+
+            localStorage.clear();
+
+            unlocked=1;
+            completed=[];
+            bestMoves={};
+            gamesPlayed=0;
+            streak=0;
+            dailyCompleted=false;
+            coins=0;
+            hints=3;
+            ownedThemes=["default"];
+            currentTheme="default";
+
+            applyTheme();
+            menu();
+
+        }
+
+    };
+
+    document.getElementById("back").onclick=menu;
+
+}
+
+function startGame(levelNumber,daily=false){
+
+    applyTheme();
+
+    currentLevel=levelNumber;
+
+    const level=levels[currentLevel];
+
+    let player={
+        x:level.player.x,
+        y:level.player.y
+    };
+
+    currentMoves=0;
+    lastDirection=null;
+
+    gamesPlayed++;
+
+    save();
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="game">
+
+        <div class="top">
+
+            <button class="top-btn" id="back">
+                ←
+            </button>
+
+            <div class="level-info">
+
+                <strong>
+                    ${daily?"DAILY":"LEVEL "+(currentLevel+1)}
+                </strong>
+
+                <small>
+                    ${level.rule}
+                </small>
+
+            </div>
+
+            <button class="top-btn" id="restart">
+                ↻
+            </button>
+
+        </div>
+
+        <div class="moves" id="moves"></div>
+
+        <canvas
+            id="canvas"
+            width="360"
+            height="360">
+        </canvas>
+
+        <div class="controls">
+
+            <button class="control" id="up">
+                ▲
+            </button>
+
+            <div>
+
+                <button class="control" id="left">
+                    ◀
+                </button>
+
+                <button class="control" id="down">
+                    ▼
+                </button>
+
+                <button class="control" id="right">
+                    ▶
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="extra-controls">
+
+            <button class="extra-btn" id="hint">
+                HINT (${hints})
+            </button>
+
+            <button class="extra-btn" id="restart2">
+                RESTART
+            </button>
+
+        </div>
+
+    </div>
+
+    `;
+
+    const canvas=document.getElementById("canvas");
+    const ctx=canvas.getContext("2d");
+    const cell=72;
+    const theme=themes[currentTheme];
+
+    function draw(){
+
+        ctx.clearRect(0,0,360,360);
+
+        ctx.strokeStyle=theme.button;
+        ctx.lineWidth=2;
+
+        for(let x=0;x<5;x++){
+
+            for(let y=0;y<5;y++){
+
+                ctx.strokeRect(
+                    x*cell,
+                    y*cell,
+                    cell,
+                    cell
+                );
+
+            }
+
+        }
+
+        ctx.fillStyle=theme.muted;
+
+        level.obstacles.forEach(o=>{
+
+            ctx.fillRect(
+                o.x*cell+8,
+                o.y*cell+8,
+                cell-16,
+                cell-16
+            );
+
+        });
+
+        ctx.fillStyle=theme.goal;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            level.goal.x*cell+36,
+            level.goal.y*cell+36,
+            18,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        ctx.fillStyle=theme.player;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            player.x*cell+36,
+            player.y*cell+36,
+            18,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        if(level.maxMoves){
+
+            document.getElementById("moves").textContent=
+                `MOVES LEFT: ${level.maxMoves-currentMoves}`;
+
+        }else{
+
+            document.getElementById("moves").textContent="";
+
+        }
+
+    }
+
+    function move(dx,dy){
+
+        if(level.onlyRight && dx!==1)return;
+        if(level.onlyVertical && dx!==0)return;
+        if(level.noLeft && dx===-1)return;
+        if(level.noDown && dy===1)return;
+        if(level.onlyUpRight && dx===-1)return;
+        if(level.onlyUpRight && dy===1)return;
+
+        if(level.avoidEdge){
+
+            const nx=player.x+dx;
+            const ny=player.y+dy;
+
+            if(nx===0||nx===4||ny===0||ny===4)return;
+
+        }
+
+        if(level.noReverse && lastDirection){
+
+            if(
+                dx===-lastDirection.dx &&
+                dy===-lastDirection.dy
+            )return;
+
+        }
+
+        const x=player.x+dx;
+        const y=player.y+dy;
+
+        if(x<0||x>4||y<0||y>4){
+
+            beep(120,80);
+            return;
+
+        }
+
+        const blocked=level.obstacles.some(o=>
+            o.x===x&&o.y===y
+        );
+
+        if(blocked){
+
+            beep(120,80);
+            vibrate();
+
+            return;
+
+        }
+
+        player.x=x;
+        player.y=y;
+
+        currentMoves++;
+
+        lastDirection={dx,dy};
+
+        beep(350,50);
+        vibrate();
+
+        draw();
+
+        if(
+            player.x===level.goal.x &&
+            player.y===level.goal.y
+        ){
+
+            beep(700,180);
+
+            setTimeout(()=>{
+                win(daily);
+            },250);
+
+            return;
+
+        }
+
+        if(
+            level.maxMoves &&
+            currentMoves>=level.maxMoves
+        ){
+
+            setTimeout(()=>{
+
+                alert("OUT OF MOVES!");
+
+                startGame(currentLevel,daily);
+
+            },200);
+
+        }
+
+    }
+
+    document.getElementById("up").onclick=()=>move(0,-1);
+    document.getElementById("down").onclick=()=>move(0,1);
+    document.getElementById("left").onclick=()=>move(-1,0);
+    document.getElementById("right").onclick=()=>move(1,0);
+
+    document.getElementById("restart").onclick=()=>{
+        startGame(currentLevel,daily);
+    };
+
+    document.getElementById("restart2").onclick=()=>{
+        startGame(currentLevel,daily);
+    };
+
+    document.getElementById("back").onclick=menu;
+
+    document.getElementById("hint").onclick=()=>{
+
+        if(hints<=0){
+
+            alert("No hints left.");
+            return;
+
+        }
+
+        hints--;
+
+        save();
+
+        document.getElementById("hint").textContent=
+            `HINT (${hints})`;
+
+        document.body.insertAdjacentHTML(
+            "beforeend",
+
+            `
+            <div class="hint-box" id="hintBox">
+                ${level.hint}
+            </div>
+            `
+        );
+
+        setTimeout(()=>{
+
+            const h=document.getElementById("hintBox");
+
+            if(h)h.remove();
+
+        },2500);
+
+    };
+
+    document.onkeydown=e=>{
+
+        if(e.key==="ArrowUp")move(0,-1);
+        if(e.key==="ArrowDown")move(0,1);
+        if(e.key==="ArrowLeft")move(-1,0);
+        if(e.key==="ArrowRight")move(1,0);
+
+    };
+
+    draw();
+
+}
+
+function win(daily){
+
+    if(daily){
+
+        if(!dailyCompleted){
+
+            dailyCompleted=true;
+            streak++;
+            coins+=25;
+
+        }
+
+    }else{
+
+        if(!completed.includes(currentLevel)){
+
+            completed.push(currentLevel);
+            coins+=10;
+
+        }
+
+        if(
+            !bestMoves[currentLevel] ||
+            currentMoves<bestMoves[currentLevel]
+        ){
+
+            bestMoves[currentLevel]=currentMoves;
+
+        }
+
+        if(currentLevel+1>=unlocked){
+
+            unlocked=currentLevel+2;
+
+            if(unlocked>levels.length){
+                unlocked=levels.length;
+            }
+
+        }
+
+    }
+
+    save();
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+
+        `
+        <div class="overlay">
+
+            <div class="win-box">
+
+                <h2>
+                    ${daily?"DAILY COMPLETE":"LEVEL COMPLETE"}
+                </h2>
+
+                <p>
+                    ${daily
+                    ?"🔥 "+streak+" day streak • +25 coins"
+                    :"🪙 +10 coins"}
+                </p>
+
+                <button id="continue">
+                    ${daily
+                    ?"BACK TO MENU"
+                    :currentLevel<levels.length-1
+                    ?"NEXT LEVEL"
+                    :"FINISH"}
+                </button>
+
+                <button id="menu">
+                    MENU
+                </button>
+
+            </div>
+
+        </div>
+        `
+    );
+
+    document.getElementById("continue").onclick=()=>{
+
+        const o=document.querySelector(".overlay");
+
+        if(o)o.remove();
+
+        if(daily){
+
+            menu();
+
+        }else if(currentLevel<levels.length-1){
+
+            startGame(currentLevel+1,false);
+
+        }else{
+
+            menu();
+
+        }
+
+    };
+
+    document.getElementById("menu").onclick=menu;
+
+}
+
+applyTheme();
+menu();
+
+</script>
+
+</body>
+</html><script>
+/* MOBILE TOUCH CONTROLS */
+
+let touchStartX=0;
+let touchStartY=0;
+
+document.addEventListener("touchstart",function(e){
+
+    if(e.touches.length!==1)return;
+
+    touchStartX=e.touches[0].clientX;
+    touchStartY=e.touches[0].clientY;
+
+},{passive:true});
+
+document.addEventListener("touchend",function(e){
+
+    if(e.changedTouches.length!==1)return;
+
+    const endX=e.changedTouches[0].clientX;
+    const endY=e.changedTouches[0].clientY;
+
+    const dx=endX-touchStartX;
+    const dy=endY-touchStartY;
+
+    if(Math.max(Math.abs(dx),Math.abs(dy))<35)return;
+
+    if(Math.abs(dx)>Math.abs(dy)){
+
+        if(dx>0){
+
+            const btn=document.getElementById("right");
+            if(btn)btn.click();
+
+        }else{
+
+            const btn=document.getElementById("left");
+            if(btn)btn.click();
+
+        }
+
+    }else{
+
+        if(dy>0){
+
+            const btn=document.getElementById("down");
+            if(btn)btn.click();
+
+        }else{
+
+            const btn=document.getElementById("up");
+            if(btn)btn.click();
+
+        }
+
+    }
+
+},{passive:true});
+</script><script>
+/* EXTRA GAME FEEDBACK */
+
+document.addEventListener("click", function(e){
+
+    const btn=e.target.closest("button");
+
+    if(!btn)return;
+
+    if(
+        btn.id==="play" ||
+        btn.id==="daily" ||
+        btn.id==="levels" ||
+        btn.id==="shop" ||
+        btn.id==="themes" ||
+        btn.id==="settings"
+    ){
+
+        if(typeof beep==="function"){
+            beep(500,60);
+        }
+
+    }
+
+});
+</script>
+<script>
+function showAbout(){
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="screen">
+
+        <h1 style="font-size:32px">
+            ONE RULE
+        </h1>
+
+        <p class="subtitle">
+            A simple puzzle game built around one rule at a time.
+        </p>
+
+        <div class="daily" style="text-align:left">
+
+            <strong>ABOUT</strong>
+
+            <span>
+                One Rule is a lightweight puzzle game.
+                Each level gives you a rule.
+                Your job is to understand it and reach the goal.
+            </span>
+
+        </div>
+
+        <div class="daily" style="text-align:left">
+
+            <strong>PRIVACY</strong>
+
+            <span>
+                Game progress and settings are stored locally
+                on your device using browser storage.
+                No account is required.
+            </span>
+
+        </div>
+
+        <button class="menu-btn" id="back">
+            BACK
+        </button>
+
+    </div>
+
+    `;
+
+    document.getElementById("back").onclick=menu;
+
+}
+
+</script><script>
+const originalSettings = settings;
+
+settings = function(){
+
+    document.getElementById("app").innerHTML=`
+
+    <div class="screen">
+
+        <h1 style="font-size:32px">
+            SETTINGS
+        </h1>
+
+        <button class="menu-btn" id="sound">
+            SOUND: ${sound?"ON":"OFF"}
+        </button>
+
+        <button class="menu-btn" id="about">
+            ABOUT & PRIVACY
+        </button>
+
+        <button class="menu-btn" id="reset">
+            RESET PROGRESS
+        </button>
+
+        <button class="menu-btn" id="back">
+            BACK
+        </button>
+
+    </div>
+
+    `;
+
+    document.getElementById("sound").onclick=()=>{
+        sound=!sound;
+        settings();
+    };
+
+    document.getElementById("about").onclick=showAbout;
+
+    document.getElementById("reset").onclick=()=>{
+
+        if(confirm("Reset all progress?")){
+
+            localStorage.clear();
+
+            location.reload();
+
+        }
+
+    };
+
+    document.getElementById("back").onclick=menu;
+
+};
+</script>
